@@ -78,13 +78,13 @@ if RUNNER_VERSION_SHA256=$(${GCLOUD_BIN} secrets versions access latest --secret
   RUNNER_SHA256=$(echo "${RUNNER_VERSION_SHA256}" | cut -d: -f2)
 else
   echo "$0: Secret ${SECRET_NAME} not found! Using default values"
-  RUNNER_VERSION="2.338.0"
+  RUNNER_VERSION="2.339.0"
 case "${ARCH}" in
     x64)
-      RUNNER_SHA256="af4b794c1bc41d73d40535e3fe092a39f9679cd8d965954c2aca25a05ca41d32" # x64
+      RUNNER_SHA256="f0838d46be1acab720e7d01fdb60ff7b3b5b6c763c3de9d045aadfcbbb4a1599" # x64
       ;;
     arm64)
-      RUNNER_SHA256="628b4a7258487b80c1d3c221095a7ded349f5ae0175fd3dfab708d07428f041b" # arm64
+      RUNNER_SHA256="e129f0ffb318df105d5bfe077981e1e064fda500be5e9f115574f490d0e21429" # arm64
       ;;
   esac
 fi
