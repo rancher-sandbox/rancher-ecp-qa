@@ -81,7 +81,7 @@ else
   RUNNER_VERSION="2.339.0"
 case "${ARCH}" in
     x64)
-      RUNNER_SHA256="baebf204307bac6193480852732f0aba2ae97b6c5597c244f4d5558390147c40" # x64
+      RUNNER_SHA256="f0838d46be1acab720e7d01fdb60ff7b3b5b6c763c3de9d045aadfcbbb4a1599" # x64
       ;;
     arm64)
       RUNNER_SHA256="670adb2f268fe21dcbb58b3db0e0aa9d5b3bddfe2c651481336e561ff86de945" # arm64
