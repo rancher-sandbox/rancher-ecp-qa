@@ -84,7 +84,7 @@ case "${ARCH}" in
       RUNNER_SHA256="f0838d46be1acab720e7d01fdb60ff7b3b5b6c763c3de9d045aadfcbbb4a1599" # x64
       ;;
     arm64)
-      RUNNER_SHA256="e129f0ffb318df105d5bfe077981e1e064fda500be5e9f115574f490d0e21429" # arm64
+      RUNNER_SHA256="e281e58381a03c67a5f4387b0323ac57c879e24872a46e14570b1ef0690f49d0" # arm64
       ;;
   esac
 fi
