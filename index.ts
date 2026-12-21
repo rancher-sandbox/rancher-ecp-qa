@@ -12,6 +12,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+const rancherVersion = getCypressEnv('RANCHER_VERSION')
+
 // RANCHER FUNCTIONS
 // /////////////////
 
@@ -106,7 +108,7 @@ export function deleteRepository(repositoryName) {
     .should('be.visible');
   cy.contains(new RegExp('Active.*'+repositoryName))
     .click();
-  cy.clickButton('Delete');
+  performDelete();
   confirmDelete();
   // Make sure the repo is removed before leaving
   cy.contains(new RegExp('Active.*'+repositoryName))
@@ -145,6 +147,29 @@ export function checkClusterStatus(clusterName, clusterStatus, rancherVersion, t
  */
 export function checkNavIcon(iconName) {
   return cy.get('.option .icon.group-icon.icon-'+iconName);
+}
+
+/**
+ * Close the release welcome dialog
+ */
+export function closeWelcomeDialog() {
+  if (rancherVersion == 'head' || rancherVersion == 'v2.16-head') {
+    // Check and close the dialog
+    cy.getBySel('release-welcome-version').should('be.visible');
+    cy.getBySel('release-welcome-close').click();
+  }
+}
+
+/**
+ * Perform the deletion of an object
+ */
+export function performDelete() {
+  if (rancherVersion == 'head' || rancherVersion == 'v2.16-head') {
+    cy.getBySel('sortable-table-selection-actions').click();
+    cy.getBySel('sortable-table-selection-action-delete').click();
+  } else {
+    cy.clickButton('Delete');
+  }
 }
 
 /**
@@ -213,7 +238,7 @@ export function deleteUser(username) {
     .should('exist');
   cy.contains(username)
     .click();
-  cy.clickButton('Delete');
+  performDelete();
   cy.getBySel('prompt-remove-input')
     .type(username);
   cy.confirmDelete();
@@ -283,6 +308,7 @@ export function firstLogin() {
       cy.clickButton('Continue');
       cy.getBySel('banner-title')
         .contains('Welcome to Rancher');
+      closeWelcomeDialog();
     } else {
       cy.log('Rancher already initialized, no need to handle first login.');
     };

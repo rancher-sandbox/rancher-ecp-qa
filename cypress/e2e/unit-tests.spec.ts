@@ -20,6 +20,8 @@ the tests.
 
 import * as cypressLib from '../../index';
 
+const rancherVersion = cypressLib.getCypressEnv('RANCHER_VERSION')
+
 Cypress.config();
 describe('Cypress Library e2e tests', () => {
   it('Check firstLogin function', () => {
@@ -53,7 +55,7 @@ describe('Cypress Library e2e tests', () => {
   it('Check clusterStatus function', () => {
     cy.login();
     cypressLib.burgerMenuToggle();
-    cypressLib.checkClusterStatus('local', 'Active', cypressLib.getCypressEnv('RANCHER_VERSION'), 10000);
+    cypressLib.checkClusterStatus('local', 'Active', rancherVersion, 10000);
   });
 
   it('Check checkNavIcon function', () => {
@@ -94,6 +96,7 @@ describe('Cypress Library e2e tests', () => {
     // "User-base" does not have these options available
     cypressLib.logout();
     cy.login('mytestuserwithrole', 'mytestpassword');
+    cypressLib.closeWelcomeDialog();
     cypressLib.burgerMenuToggle();
     cy.contains('Continue Delivery').should('not.exist');
     cy.contains('Cluster Management').should('not.exist');
@@ -113,6 +116,7 @@ describe('Cypress Library e2e tests', () => {
     // "Standard User" does not have some options available and has some others
     cypressLib.logout();
     cy.login('mytestuserwithrole', 'mytestpassword');
+    cypressLib.closeWelcomeDialog();
     cypressLib.burgerMenuToggle();
     cy.contains('Continue Delivery').should('not.exist');
     cy.contains('Extensions').should('not.exist');
