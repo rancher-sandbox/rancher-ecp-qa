@@ -1,4 +1,4 @@
-import { defineConfig } from 'cypress'
+import {defineConfig} from 'cypress'
 
 const baseUrl  = (process.env.TEST_BASE_URL || 'http://127.0.0.1/dashboard');
 const password = (process.env.TEST_PASSWORD || 'password');
