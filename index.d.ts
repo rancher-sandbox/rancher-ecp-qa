@@ -20,6 +20,16 @@ declare namespace Cypress {
     clickNavMenu(listLabel: string[],): Chainable;
 
     /**
+     * Close the release welcome dialog
+     */
+    closeWelcomeDialog(): Chainable;
+
+    /**
+     * Perform the deletion of a resource
+     */
+    performDelete(): Chainable;
+
+    /**
      * Confirm the deletion of a resource
      */
     confirmDelete(): Chainable;
